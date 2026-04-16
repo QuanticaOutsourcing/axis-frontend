@@ -1,0 +1,303 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  /* Updated primary color to exact #fe139c */
+  --primary: oklch(0.628 0.295 328.5);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  /* Updated accent color to exact #c71cb8 */
+  --accent: #fcceff;
+  --accent-foreground: oklch(0.285 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  /* Updated sidebar primary to match new primary color */
+  --sidebar-primary: oklch(0.628 0.295 328.5);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  /* Updated sidebar accent to match new accent color */
+  --sidebar-accent: #fcceff;
+  --sidebar-accent-foreground: #7c3382;
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  /* Added primary gradient design token */
+  --primary-gradient: linear-gradient(-135deg, #fe139c, #c71cb8);
+  /* Added special orange gradient for buttons */
+  --special: linear-gradient(to bottom, #fbbf24, #f97316);
+  /* Added navigation background color */
+  --nav: oklch(1 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.22 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  /* Updated dark mode primary to lighter version of #fe139c */
+  --primary: oklch(0.728 0.295 328.5);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  /* Updated dark mode accent to lighter version of #c71cb8 */
+  --accent: #69476b;
+  --accent-foreground: oklch(0.875 0 0);
+  --destructive: oklch(0.88 0.17 20);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.22 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.165 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  /* Updated dark mode sidebar primary to match new primary */
+  --sidebar-primary: oklch(0.728 0.295 328.5);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  /* Updated dark mode sidebar accent to match new accent */
+  --sidebar-accent: #69476b;
+  --sidebar-accent-foreground: oklch(1 0 237);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+  /* Added primary gradient for dark mode */
+  --primary-gradient: linear-gradient(-135deg, #fe139c, #c71cb8);
+  /* Added special orange gradient for dark mode buttons */
+  --special: linear-gradient(to bottom, #fbbf24, #f97316);
+  /* Added navigation background color for dark mode */
+  --nav: oklch(0.165 0 0);
+}
+
+@theme inline {
+  /* Updated font configuration for Poppins + Inter typography system */
+  --font-sans: var(--font-inter); /* Inter for body text and UI elements */
+  /* Changed from font-serif to font-display for Poppins */
+  --font-display: var(--font-poppins); /* Poppins for headings and display text */
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* Added primary gradient to theme tokens */
+  --color-primary-gradient: var(--primary-gradient);
+  /* Added special color to theme tokens */
+  --color-special: var(--special);
+  /* Added navigation color to theme tokens */
+  --color-nav: var(--nav);
+  --animate-aurora: aurora 60s linear infinite;
+  @keyframes aurora {
+  from {
+    backgroundPosition: 50% 50%, 50% 50%;
+    }
+  to {
+    backgroundPosition: 350% 50%, 350% 50%;
+    }
+  }
+  @keyframes aurora {
+  from {
+    backgroundPosition: 50% 50%, 50% 50%;
+    }
+  to {
+    backgroundPosition: 350% 50%, 350% 50%;
+    }
+  }
+  @keyframes aurora {
+  from {
+    backgroundPosition: 50% 50%, 50% 50%;
+    }
+  to {
+    backgroundPosition: 350% 50%, 350% 50%;
+    }
+  }
+  --animate-spin: spin 2s linear infinite
+;
+  --animate-first: moveVertical 30s ease infinite;
+  --animate-second: moveInCircle 20s reverse infinite;
+  --animate-third: moveInCircle 40s linear infinite;
+  --animate-fourth: moveHorizontal 40s ease infinite;
+  --animate-fifth: moveInCircle 20s ease infinite;
+  @keyframes moveHorizontal {
+  0% {
+    transform: translateX(-50%) translateY(-10%);
+    }
+  50% {
+    transform: translateX(50%) translateY(10%);
+    }
+  100% {
+    transform: translateX(-50%) translateY(-10%);
+    }
+  }
+  @keyframes moveInCircle {
+  0% {
+    transform: rotate(0deg);
+    }
+  50% {
+    transform: rotate(180deg);
+    }
+  100% {
+    transform: rotate(360deg);
+    }
+  }
+  @keyframes moveVertical {
+  0% {
+    transform: translateY(-50%);
+    }
+  50% {
+    transform: translateY(50%);
+    }
+  100% {
+    transform: translateY(-50%);
+    }
+  }}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  /* Pink scrollbar styling for modals */
+  .pink-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .pink-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .pink-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #fe139c, #c71cb8);
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .pink-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #e0128a, #b519a6);
+  }
+
+  /* Firefox scrollbar styling */
+  .pink-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #fe139c transparent;
+  }
+
+  /* Scroll gradient indicator */
+  .scroll-gradient-container {
+    position: relative;
+  }
+
+  .scroll-gradient-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: linear-gradient(transparent, rgba(254, 19, 156, 0.1));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .scroll-gradient-container.scrollable::after {
+    opacity: 1;
+  }
+
+  /* Disable bubble background animations on mobile devices */
+  @media (max-width: 768px) {
+    .bubble-animation-container .bubble-animation {
+      animation: none !important;
+      transform: none !important;
+    }
+    
+    .bubble-animation-container .bubble-animation > * {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+}
+
+@theme inline {
+  --animate-aurora: aurora 60s linear infinite;
+  @keyframes aurora {
+    from {
+      background-position: 50% 50%, 50% 50%;
+    }
+    to {
+      background-position: 350% 50%, 350% 50%;
+    }
+  }
+}
